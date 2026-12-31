@@ -23,6 +23,7 @@ jobs:
             any::lubridate
             any::oddsapiR
             any::readr
+            any::nflreadr
             any::RCurl
 
       - name: Check out repository
