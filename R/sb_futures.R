@@ -2,7 +2,10 @@ library(dplyr)
 library(oddsapiR)
 library(lubridate)
 library(readr)
+library(nflreadr)
 
+sb_year <- nflreadr::get_current_season(roster = TRUE)
+  
 sb_futures <- toa_sports_odds(
   sport_key = 'americanfootball_nfl_super_bowl_winner',  
   regions = 'us', 
@@ -12,7 +15,7 @@ sb_futures <- toa_sports_odds(
 ) |> 
   mutate(week_of_year = lubridate::week(Sys.Date())) |> 
   mutate(pull_date = date(Sys.Date())) |> 
-  mutate(super_bowl_year = year(commence_time) - 1) |> 
+  mutate(super_bowl_year = sb_year) |> 
   mutate(super_bowl_date = as_datetime(commence_time)) |> 
   mutate(bookmaker_last_update = as_datetime(bookmaker_last_update)) |> 
   filter(bookmaker == "DraftKings") |> 
@@ -21,8 +24,6 @@ sb_futures <- toa_sports_odds(
          super_bowl_date, 
          bookmaker_last_update, bookmaker, 
          outcomes_name, outcomes_price)
-
-sb_year <- sb_futures$super_bowl_year[1]
 
 file_path <- 
   paste0("https://github.com/Josephhero/Super-Bowl-Futures/raw/main/Data/", 
